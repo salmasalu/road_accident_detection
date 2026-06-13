@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 import os
 
 # Camera
@@ -21,9 +23,9 @@ ALERT_COOLDOWN_SECONDS = 30
 SEVERITY_ALERT_THRESHOLD = 50
 
 # Email (from env)
-EMAIL_SENDER = "salmasalu667@gmail.com"
-EMAIL_PASSWORD = "dnqgltqlxjncmdov"
-EMAIL_RECEIVERS = ["salmasalu667@gmail.com","shamlasalma79@gmail.com"]
+EMAIL_SENDER = os.getenv("EMAIL_SENDER", "")
+EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")
+EMAIL_RECEIVERS = os.getenv("EMAIL_RECEIVERS", "").split(",")
 
 # Logging
 LOG_FILE = "logs/events.csv"
